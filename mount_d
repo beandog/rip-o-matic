@@ -1,0 +1,6 @@
+#!/bin/bash
+findmnt /mnt/d &> /dev/null
+if [[ $? -eq 0 ]]; then
+	doas umount /mnt/d
+fi
+doas mount -o ro -t drvfs D: /mnt/d
