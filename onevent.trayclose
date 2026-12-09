@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-echo "/usr/bin/doas -u steve /usr/bin/php /home/steve/git/dart/dart.php --rip-o-matic -z $1" | at now
+echo "/usr/bin/doas -u steve /home/steve/git/rip-o-matic/spincycle -i $1 -t dvd" | /usr/bin/at now
