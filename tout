@@ -5,4 +5,10 @@ if [[ ${0: -2} == "sh" ]] || [[ ${1: -2} == "sh" ]]; then
 else
  	echo "$*" >> time.out
 fi
-command time -f %E -a -o time.out -- $*
+os=$(uname -s)
+if [[ "$os" == "FreeBSD" ]]; then
+	echo $* >> time.out
+	command time -a -h -o time.out $*
+else
+	command time -f %E -a -o time.out -- $*
+fi
