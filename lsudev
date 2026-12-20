@@ -3,4 +3,8 @@
 device=$1
 test -z "$1" && device=sr0
 
-udevadm info --no-pager --query=property "/dev/$device" | confcat | sort
+if [[ "$device" == "sr0" ]]; then device=/dev/sr0; fi
+if [[ "$device" == "sr1" ]]; then device=/dev/sr1; fi
+if [[ "$device" == "sr2" ]]; then device=/dev/sr2; fi
+
+udevadm info --no-pager --query=property $device | confcat | sort
