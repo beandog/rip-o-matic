@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+device=$1
+test -z "$1" && device=sr0
+
+udevadm info --no-pager --query=property "/dev/$device" | confcat | sort
